@@ -1,4 +1,3 @@
-import ArrayRender from './Day4/01-map';
 
 function Playground() {
   // return <RenderLog />;
@@ -15,7 +14,15 @@ function Playground() {
   // );
 
   // return <Hello />;
-  return <ArrayRender />;
+  // return <ArrayRender />;
+  // return <Events />;
+  // return <StateDemo />;
+  // return <Snapshot />;
+  // return <ArrayState />;
+  // return <Post />;
+
+  // return <ControlledInput />;
+  return <simpleForm />;
 }
 
 export default Playground;
