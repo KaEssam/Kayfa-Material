@@ -1,6 +1,6 @@
 import navLogo from '../assets/images.png';
 
-export default function Header({ storeName }) {
+export default function Header({ storeName, cartCount }) {
   // const storeName = 'Kayfa store';
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md">
@@ -20,7 +20,7 @@ export default function Header({ storeName }) {
             Products
           </a>
           <a href="/" className="hover:text-indigo-600 transition-colors">
-            Cart
+            Cart({cartCount})
           </a>
         </nav>
       </div>

@@ -1,6 +1,6 @@
 import StockLabel from './StockLabel';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, onAdd }) {
   const { title, category, price, rating, stock, thumbnail } = product;
   return (
     <>
@@ -36,6 +36,14 @@ export default function ProductCard({ product }) {
             </span>
           </div>
         </div>
+
+        <button
+          onClick={() => onAdd(product)}
+          disabled={stock === 0}
+          className="rounded-xl bg-indigo-500 font-semibold text-white"
+        >
+          {stock === 0 ? 'sold out' : 'Add to cart'}
+        </button>
       </section>
     </>
   );

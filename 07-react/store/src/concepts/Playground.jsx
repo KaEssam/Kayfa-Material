@@ -1,3 +1,4 @@
+import Effect from './Dey6/01-Effect';
 
 function Playground() {
   // return <RenderLog />;
@@ -12,7 +13,6 @@ function Playground() {
   //     <Commponent />;
   //   </>
   // );
-
   // return <Hello />;
   // return <ArrayRender />;
   // return <Events />;
@@ -20,9 +20,9 @@ function Playground() {
   // return <Snapshot />;
   // return <ArrayState />;
   // return <Post />;
-
   // return <ControlledInput />;
-  return <simpleForm />;
+  // return <simpleForm />;
+  return <Effect />;
 }
 
 export default Playground;
