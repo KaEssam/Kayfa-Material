@@ -1,4 +1,4 @@
-import Effect from './Dey6/01-Effect';
+import Params from './Day7/06-params';
 
 function Playground() {
   // return <RenderLog />;
@@ -22,7 +22,12 @@ function Playground() {
   // return <Post />;
   // return <ControlledInput />;
   // return <simpleForm />;
-  return <Effect />;
+  // return <Effect />;
+  // return <EffectBtn />;
+  // return <CleanUp />;
+  // return <FetchOne />;
+  // return <RouterBasics />;
+  return <Params />;
 }
 
 export default Playground;

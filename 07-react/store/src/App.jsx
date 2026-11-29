@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { products } from '../data/products';
 import './App.css';
 import Cart from './components/Cart';
 import Footer from './components/Footer';
@@ -7,12 +6,19 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import ProductGrid from './components/ProductGrid';
 import SearchBar from './components/SearchBar';
+import { useFetch } from './Hooks/useFetch';
+
+const api_url = import.meta.env.VITE_API_URL;
+console.log(api_url);
 
 function App() {
   const storeName = 'asdasdsad store';
   const bio = 'All things Here';
   const [cart, setCart] = useState([]);
   const [query, setQuery] = useState('');
+  const { data, error, loading } = useFetch(`${api_url}/products`);
+
+  const products = data?.products ?? [];
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const searchedProducts = products.filter((product) =>
