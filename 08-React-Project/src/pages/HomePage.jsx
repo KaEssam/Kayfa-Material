@@ -1,15 +1,19 @@
+import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
+import { getProducts } from '../api/products';
 import Hero from '../components/Hero';
 import ProductGrid from '../components/ProductGrid';
 import SearchBar from '../components/SearchBar';
-import { useFetch } from '../Hooks/useFetch';
-
-const api_url = import.meta.env.VITE_API_URL;
 
 export default function HomePage({ onAdd }) {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState('all');
-  const { data, error, loading } = useFetch(`${api_url}/products?limit=20`);
+  // const { data, error, loading } = useFetch(`${api_url}/products?limit=20`);
+
+  const { data, isPending, isError, error, refetch } = useQuery({
+    queryFn: () => getProducts(),
+    queryKey: ['products'],
+  });
 
   const products = data?.products ?? [];
 
@@ -31,14 +35,17 @@ export default function HomePage({ onAdd }) {
       >
         <SearchBar query={query} onQueryChange={setQuery} />
 
-        {error ? (
+        {isError ? (
           <p className="mt-8 rounded-xl bg-red-50 p-4 text-center text-red-700">
-            {error}
+            {error.message}
           </p>
-        ) : loading ? (
+        ) : isPending ? (
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-96 animate-pulse rounded-lg bg-gray-200" />
+              <div
+                key={n}
+                className="h-96 animate-pulse rounded-lg bg-gray-200"
+              />
             ))}
           </div>
         ) : (

@@ -1,37 +1,52 @@
+import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
+import { getProduct } from '../api/products';
+import StatusMsg from '../components/StatusMsg';
 import StockLabel from '../components/StockLabel';
-import { useFetch } from '../Hooks/useFetch';
 
-const api_url = import.meta.env.VITE_API_URL;
+// const api_url = import.meta.env.VITE_API_URL;
 
 export default function ProudctPage({ onAdd }) {
   const { id } = useParams();
+  // const {
+  //   data: product,
+  //   error,
+  //   loading,
+  // } = useFetch(`${api_url}/products/${id}`);
+
   const {
     data: product,
+    isPending,
+    isError,
     error,
-    loading,
-  } = useFetch(`${api_url}/products/${id}`);
+    refetch,
+  } = useQuery({
+    queryKey: ['product', id],
+    queryFn: () => getProduct(id),
+  });
+  console.log(product);
 
-  if (error) {
-    return (
-      <div className="px-6 py-24 text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Product not found</h1>
-        <Link
-          to="/"
-          className="mt-6 inline-block rounded-lg bg-indigo-500 px-6 py-3 font-semibold text-white hover:bg-indigo-600"
-        >
-          Back to products
-        </Link>
-      </div>
-    );
+  if (isError) {
+    if (error.response.status === 404) {
+      return (
+        <div className="px-6 py-24 text-center">
+          <h1 className="text-2xl font-bold text-gray-900">
+            Product not found
+          </h1>
+          <Link
+            to="/"
+            className="mt-6 inline-block rounded-lg bg-indigo-500 px-6 py-3 font-semibold text-white hover:bg-indigo-600"
+          >
+            Back to products
+          </Link>
+        </div>
+      );
+    }
+    return <StatusMsg onRetry={refetch}>Could not load data</StatusMsg>;
   }
 
-  if (loading) {
-    return (
-      <p className="px-6 py-24 text-center text-gray-500 animate-pulse">
-        Loading product...
-      </p>
-    );
+  if (isPending) {
+    return <StatusMsg>Loading...</StatusMsg>;
   }
 
   const {
