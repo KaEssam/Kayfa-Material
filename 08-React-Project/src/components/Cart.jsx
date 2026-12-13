@@ -1,6 +1,13 @@
 import { Link } from 'react-router';
+import { useCartStor } from '../store/cartStore';
 
-export default function Cart({ cart, onAdd, onDecrease, onRemove }) {
+export default function Cart() {
+  const cart = useCartStor((state) => state.cart);
+  const addToCart = useCartStor((state) => state.addToCart);
+  const decreaseQty = useCartStor((state) => state.decreaseQty);
+
+  const removeFromCart = useCartStor((state) => state.removeFromCart);
+
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   if (cart.length === 0) {
@@ -46,7 +53,7 @@ export default function Cart({ cart, onAdd, onDecrease, onRemove }) {
               <p className="text-sm text-gray-500">${item.price.toFixed(2)}</p>
               <div className="mt-2 inline-flex items-center rounded-lg border border-gray-200">
                 <button
-                  onClick={() => onDecrease(item.id)}
+                  onClick={() => decreaseQty(item.id)}
                   disabled={item.qty === 1}
                   aria-label={`Decrease quantity of ${item.title}`}
                   className="cursor-pointer px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
@@ -57,7 +64,7 @@ export default function Cart({ cart, onAdd, onDecrease, onRemove }) {
                   {item.qty}
                 </span>
                 <button
-                  onClick={() => onAdd(item)}
+                  onClick={() => addToCart(item)}
                   disabled={item.qty >= item.stock}
                   aria-label={`Increase quantity of ${item.title}`}
                   className="cursor-pointer px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
@@ -72,7 +79,7 @@ export default function Cart({ cart, onAdd, onDecrease, onRemove }) {
                 ${(item.price * item.qty).toFixed(2)}
               </p>
               <button
-                onClick={() => onRemove(item.id)}
+                onClick={() => removeFromCart(item.id)}
                 className="cursor-pointer rounded-lg px-3 py-1 text-sm font-medium text-red-500 hover:bg-red-50"
               >
                 Remove

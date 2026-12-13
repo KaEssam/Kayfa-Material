@@ -1,6 +1,8 @@
 import Cart from '../components/Cart';
+import { useCartStor } from '../store/cartStore';
 
-export default function CartPage({ cart, onAdd, onDecrease, onRemove }) {
+export default function CartPage() {
+  const cart = useCartStor((state) => state.cart);
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
@@ -11,12 +13,7 @@ export default function CartPage({ cart, onAdd, onDecrease, onRemove }) {
           {count} {count === 1 ? 'item' : 'items'}
         </p>
       </div>
-      <Cart
-        cart={cart}
-        onAdd={onAdd}
-        onDecrease={onDecrease}
-        onRemove={onRemove}
-      />
+      <Cart />
     </div>
   );
 }

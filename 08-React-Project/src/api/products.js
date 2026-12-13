@@ -1,8 +1,20 @@
 import { api } from './client';
 
-export async function getProducts() {
-  const response = await api.get('/products', {
-    params: { limit: 20 },
+export const pageSize = 20;
+
+export async function getProducts({ search = '', page = 1 }) {
+  // const response = await api.get('/products', {
+  //   params: { limit: 20 },
+  // });
+
+  const url = search ? '/products/search' : '/products';
+
+  const response = await api.get(url, {
+    params: {
+      q: search || undefined,
+      limit: pageSize,
+      skip: (page - 1) * pageSize,
+    },
   });
   return response.data;
 }
