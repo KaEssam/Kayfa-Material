@@ -1,9 +1,12 @@
 import { Link } from 'react-router';
 import navLogo from '../assets/images.png';
+import { useAuth } from '../context/AuthContext';
 import { cartsCount, useCartStor } from '../store/cartStore';
 export default function Header({ storeName }) {
   // const storeName = 'Kayfa store';
 
+  const { user, logout } = useAuth();
+  console.log('user header', user);
   const cartCount = useCartStor(cartsCount);
   return (
     <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 backdrop-blur-md">
@@ -28,6 +31,20 @@ export default function Header({ storeName }) {
           <Link to="/cart" className="hover:text-indigo-600 transition-colors">
             Cart({cartCount})
           </Link>
+
+          {user ? (
+            <>
+              <span>Hola,{user.firstName}</span>
+              <button onClick={logout}>logout</button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="hover:text-indigo-600 transition-colors"
+            >
+              Login
+            </Link>
+          )}
         </nav>
       </div>
     </header>
